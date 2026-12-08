@@ -1,0 +1,7 @@
+node_modules
+.runtime
+apps/web/dist
+packages/circuits/target
+packages/contracts/artifacts
+packages/contracts/src/generated
+package-lock.json

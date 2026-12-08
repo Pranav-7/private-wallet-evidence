@@ -1,0 +1,24 @@
+{
+  "name": "@pwe/demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The parties (bank, clients, fund manager, auditor), the five wallet actions, the audit replay and the HTTP API for the UI.",
+  "main": "./src/main.ts",
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "test": "node --import tsx --test --test-reporter=spec --test-concurrency=1 test/*.test.ts"
+  },
+  "dependencies": {
+    "@aztec/bb.js": "5.3.0",
+    "@pwe/circuits": "*",
+    "@pwe/contracts": "*",
+    "@pwe/shared": "*",
+    "fastify": "5.6.1",
+    "viem": "2.57.13"
+  },
+  "exports": {
+    ".": "./src/demo.ts",
+    "./app": "./src/app.ts"
+  }
+}

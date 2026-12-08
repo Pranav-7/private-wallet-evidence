@@ -1,0 +1,23 @@
+{
+  "name": "@pwe/circuits",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The two circuits (Noir): mint backing and buy eligibility, their build script and the UltraHonk provers.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --import tsx --test --test-reporter=spec test/*.test.ts"
+  },
+  "dependencies": {
+    "@aztec/bb.js": "5.3.0",
+    "@noir-lang/noir_js": "1.0.0",
+    "@noir-lang/noir_wasm": "1.0.0",
+    "@pwe/shared": "*",
+    "viem": "2.57.13"
+  },
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

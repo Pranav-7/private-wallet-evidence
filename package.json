@@ -1,0 +1,33 @@
+{
+  "name": "private-wallet-evidence",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Proof of concept: every tokenised-deposit mint proves it is backed by a ledger debit, and every fund purchase proves the client is allowed to buy, without client data going on chain.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.10"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "start": "node start.js",
+    "start:dev-proofs": "node start.js --dev-proofs",
+    "build": "npm run build -w @pwe/circuits && npm run build -w @pwe/contracts && npm run build -w @pwe/web",
+    "test": "npm test -w @pwe/shared && npm test -w @pwe/circuits && npm test -w @pwe/contracts && npm test -w @pwe/demo",
+    "test:fast": "npm test -w @pwe/shared && SKIP_PROVING=1 npm test -w @pwe/circuits && PROOF_SYSTEM=dev npm test -w @pwe/contracts && PROOF_SYSTEM=dev npm test -w @pwe/demo",
+    "typecheck": "tsc -p tsconfig.json && tsc -p apps/web/tsconfig.json",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "prettier": "3.3.3"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@4.69.2"
+  }
+}

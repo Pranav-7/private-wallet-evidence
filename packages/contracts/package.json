@@ -1,0 +1,26 @@
+{
+  "name": "@pwe/contracts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The wallet ledger contract: tokenised deposits, tokenised fund units and the two on-chain verifiers.",
+  "scripts": {
+    "build": "node scripts/compile.mjs",
+    "test": "node --import tsx --test --test-reporter=spec --test-concurrency=1 test/*.test.ts"
+  },
+  "dependencies": {
+    "@pwe/shared": "*",
+    "hardhat": "2.29.1",
+    "solc": "0.8.28",
+    "viem": "2.57.13"
+  },
+  "devDependencies": {
+    "@aztec/bb.js": "5.3.0",
+    "@pwe/circuits": "*"
+  },
+  "main": "./lib/index.ts",
+  "types": "./lib/index.ts",
+  "exports": {
+    ".": "./lib/index.ts"
+  }
+}
